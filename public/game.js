@@ -156,9 +156,13 @@ class TetrisGame {
 
   _finishClear() {
     const cleared = this.clearingRows.length;
+    // Remove from highest index to lowest (so indices don't shift)
     const sorted = [...this.clearingRows].sort((a, b) => b - a);
     for (const r of sorted) {
       this.board.splice(r, 1);
+    }
+    // Then add empty rows at top
+    for (let i = 0; i < cleared; i++) {
       this.board.unshift(Array(COLS).fill(null));
     }
 
