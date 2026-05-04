@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>TETRIS</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Animated background canvas -->
+<canvas id="bgCanvas"></canvas>
+
+<!-- -->
+<!-- LANDING PAGE -->
+<!-- -->
+<div id="landingView" class="view">
+  <div class="landing-content">
+    <h1 class="title">TETRIS</h1>
+    <p class="subtitle">Classic Block Puzzle</p>
+    <button id="playBtn" class="play-btn">PLAY</button>
+    <p class="hint">click to start</p>
+    <div id="landingStats" class="landing-stats"></div>
+  </div>
+</div>
+
+<!-- -->
+<!-- GAME VIEW -->
+<!-- -->
+<div id="gameView" class="view hidden">
+
+  <!-- Left sidebar -->
+  <div class="sidebar left-sidebar">
+    <div class="stat-box">
+      <div class="stat-label">SCORE</div>
+      <div class="stat-number" id="score">0</div>
+      <div class="score-popup" id="scorePopup">+100</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-label">LEVEL</div>
+      <div class="stat-number" id="level">1</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-label">LINES</div>
+      <div class="stat-number" id="lines">0</div>
+    </div>
+    <div class="next-box">
+      <div class="stat-label">NEXT</div>
+      <canvas id="nextCanvas" width="120" height="120"></canvas>
+    </div>
+    <div class="key-box">
+      <div class="key-row"><kbd>&larr;</kbd><kbd>&rarr;</kbd><span>Move</span></div>
+      <div class="key-row"><kbd>&darr;</kbd><span>Soft Drop</span></div>
+      <div class="key-row"><kbd>&uarr;</kbd><span>Rotate</span></div>
+      <div class="key-row"><kbd>Space</kbd><span>Hard Drop</span></div>
+      <div class="key-row"><kbd>P</kbd><span>Pause</span></div>
+    </div>
+  </div>
+
+  <!-- Board -->
+  <div class="board-wrapper">
+    <canvas id="boardCanvas" width="300" height="600"></canvas>
+
+    <!-- Pause overlay -->
+    <div id="pauseOverlay" class="pause-overlay hidden">
+      <div class="pause-card">
+        <h2>PAUSED</h2>
+        <p class="pause-score">Score: <span id="pauseScore">0</span></p>
+        <button id="resumeBtn" class="btn btn-glow">RESUME</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right sidebar: live leaderboard -->
+  <div class="sidebar right-sidebar">
+    <div class="leaderboard-mini">
+      <h3>LEADERBOARD</h3>
+      <ol id="liveLeaderboard"></ol>
+    </div>
+  </div>
+
+  <!-- Mobile touch controls -->
+  <div class="touch-controls" id="touchControls">
+    <div class="touch-row">
+      <button class="touch-btn" id="tbLeft"  title="Left">&larr;</button>
+      <button class="touch-btn" id="tbRight" title="Right">&rarr;</button>
+      <button class="touch-btn" id="tbDown"  title="Soft Drop">&darr;</button>
+    </div>
+    <div class="touch-row">
+      <button class="touch-btn touch-btn-wide" id="tbRotate" title="Rotate">ROTATE</button>
+      <button class="touch-btn touch-btn-wide touch-btn-drop" id="tbHardDrop" title="Hard Drop">DROP</button>
+    </div>
+  </div>
+</div>
+
+<!-- -->
+<!-- GAME OVER MODAL -->
+<!-- -->
+<div id="gameOverModal" class="modal hidden">
+  <div class="modal-card">
+    <h2>Game Over</h2>
+    <div class="final-score" id="finalScore">0</div>
+    <p>Leave your name for the global leaderboard</p>
+    <input type="text" id="nameInput" placeholder="Your name" maxlength="30" autocomplete="off">
+    <div class="modal-btns">
+      <button id="saveScoreBtn" class="btn btn-glow">Save &amp; View Leaderboard</button>
+      <button id="skipBtn" class="btn btn-ghost">Skip</button>
+    </div>
+    <p class="msg" id="saveMsg"></p>
+  </div>
+</div>
+
+<!-- -->
+<!-- LEADERBOARD MODAL -->
+<!-- -->
+<div id="leaderboardModal" class="modal hidden">
+  <div class="modal-card leaderboard-card">
+    <h2>Global Leaderboard</h2>
+    <div class="lb-subtitle">
+      <span id="totalPlayers">-</span> players &middot; <span id="totalGames">-</span> games
+    </div>
+    <div class="lb-table-wrap">
+      <table class="lb-table">
+        <thead>
+          <tr><th>#</th><th>Player</th><th>Score</th><th>Lv.</th></tr>
+        </thead>
+        <tbody id="lbBody"></tbody>
+      </table>
+    </div>
+    <button id="playAgainBtn" class="btn btn-glow">Play Again</button>
+  </div>
+</div>
+
+<script src="game.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
